@@ -5,6 +5,10 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+# Sample unit: replace User and the two paths below with your own account
+# and install directory before copying this file to /etc/systemd/system.
+# (A system-service unit cannot derive these from User=; systemd resolves
+# %h to /root in system units, so plain paths are intentional.)
 User=uaysk
 WorkingDirectory=/home/uaysk/llama-swap/qwen3-asr-openai
 Environment=HOST=0.0.0.0

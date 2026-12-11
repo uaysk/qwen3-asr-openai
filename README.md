@@ -11,7 +11,7 @@ Direct `Qwen3-ASR` server with:
 ## Install
 
 ```bash
-cd /home/uaysk/llama-swap/qwen3-asr-openai
+cd /path/to/qwen3-asr-openai
 ./install.sh
 ```
 
@@ -38,7 +38,7 @@ Useful options:
 ## Run
 
 ```bash
-cd /home/uaysk/llama-swap/qwen3-asr-openai
+cd /path/to/qwen3-asr-openai
 ./run.sh
 ```
 
@@ -58,6 +58,23 @@ List runtime flags:
 ```bash
 ./run.sh --help
 ```
+
+## systemd service
+
+A sample unit file is provided in `systemd/qwen3-asr-openai.service`. It is written for the system service manager, so `User=` and the two install paths (`WorkingDirectory`, `ExecStart`) are hard-coded to the maintainer's account: edit them to match the account and directory you installed the server under before copying the file. If you change the port, keep `Environment=PORT` and the `--port` flag in `ExecStart` consistent.
+
+```bash
+# 1. Edit User= and the paths in the copied unit file first
+sudo cp systemd/qwen3-asr-openai.service /etc/systemd/system/qwen3-asr-openai.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now qwen3-asr-openai
+
+# 2. Check the service
+systemctl status qwen3-asr-openai
+journalctl -u qwen3-asr-openai -n 50
+```
+
+While the service runs, the API and the bundled demo UI are served at `http://127.0.0.1:3003` instead of the default `8000`.
 
 ## API Usage
 
